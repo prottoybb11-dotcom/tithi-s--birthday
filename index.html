@@ -9,6 +9,21 @@
 </head>
 <body>
 
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bgMusic" src="count on me.mp3" loop preload="auto"></audio>
+
+  <!-- MUSIC TOGGLE BUTTON (fixed, always visible) -->
+  <button id="musicBtn" class="music-btn" title="Toggle Music">🎵</button>
+
+  <!-- TAP TO START OVERLAY -->
+  <div id="startOverlay">
+    <div class="start-box">
+      <p class="start-emoji">🎂</p>
+      <p class="start-text">Tap to Begin</p>
+      <p class="start-sub">A surprise is waiting for you 💖</p>
+    </div>
+  </div>
+
   <!-- PAGE 1 -->
   <div class="page" id="page1">
 
@@ -67,7 +82,7 @@
       <p class="p2-subtitle">Tap the dancers to reveal my message for you....</p>
 
       <div class="dancers-grid">
-        <div class="dancer-card" onclick="revealWord(this, 'You are my one of<br>those friend I have stayed<br>close to without a single<br>argument since Class 8')">
+        <div class="dancer-card" onclick="revealWord(this, 'We have never gone a single day <br>without arguing since class 8 <br>and that`s what makes our friendship so special.' )">
           <img src="dancing.gif" alt="dancer 1" />
           <span class="reveal-word"></span>
         </div>
@@ -184,23 +199,11 @@
             </div>
           </div>
 
-          <div class="memory-card">
-            <div class="frame-box">
-              <img src="frame2.gif" class="frame-img" alt="frame" />
-              <div class="photo-clip">
-                <img src="photo2.jpg" class="photo-img" alt="photo 5" />
-              </div>
-              <p class="caption">....</p>
-              <img src="flower2.gif" class="flower-strip" alt="flowers" />
-            </div>
-          </div>
-
         </div>
 
         <!-- DOTS -->
         <div class="carousel-dots" id="carouselDots">
           <span class="dot active"></span>
-          <span class="dot"></span>
           <span class="dot"></span>
           <span class="dot"></span>
           <span class="dot"></span>

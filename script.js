@@ -11,6 +11,38 @@ const nextSurpriseBtn = document.getElementById('nextSurpriseBtn');
 const partyAgainBtn = document.getElementById('partyAgainBtn');
 const nextMoveBtn = document.getElementById('nextMoveBtn');
 
+// MUSIC
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+const startOverlay = document.getElementById('startOverlay');
+let musicOn = false;
+
+// Tap to start overlay — dismisses and starts music
+startOverlay.addEventListener('click', () => {
+  startOverlay.style.opacity = '0';
+  setTimeout(() => startOverlay.remove(), 500);
+  bgMusic.play().then(() => {
+    musicOn = true;
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('muted');
+  });
+});
+
+musicBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (musicOn) {
+    bgMusic.pause();
+    musicBtn.textContent = '🔇';
+    musicBtn.classList.add('muted');
+    musicOn = false;
+  } else {
+    bgMusic.play();
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('muted');
+    musicOn = true;
+  }
+});
+
 function goToPage2() {
   page1.classList.add('hidden');
   page2.classList.remove('hidden');
@@ -157,7 +189,7 @@ function startConfetti() {
 let currentSlide = 0;
 const track = document.getElementById('carouselTrack');
 const dots = document.querySelectorAll('.dot');
-const totalSlides = 5;
+const totalSlides = 4;
 
 function updateCarousel() {
   track.style.transform = `translateX(-${currentSlide * 100}%)`;
